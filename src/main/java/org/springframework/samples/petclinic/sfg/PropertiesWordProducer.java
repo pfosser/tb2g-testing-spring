@@ -6,10 +6,10 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
 @Component
-@Profile("properties")
+@Profile({ "properties", "laurel-properties" })
 @Primary
 public class PropertiesWordProducer implements WordProducer {
-	
+
 	private String word;
 
 	@Override
