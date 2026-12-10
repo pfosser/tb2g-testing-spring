@@ -6,6 +6,7 @@ import static org.mockito.BDDMockito.given;
 import static org.mockito.BDDMockito.then;
 import static org.mockito.Mockito.reset;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
@@ -44,12 +45,24 @@ class OwnerControllerTest {
 	void setUp() throws Exception {
 		mockMvc = MockMvcBuilders.standaloneSetup(ownerController).build();
 	}
-	
+
 	@AfterEach
 	void tearDown() {
-		// This is needed because Mockito in this case in managed via xml. Not doing this makes some object be reused
+		// This is needed because Mockito in this case in managed via xml. Not doing
+		// this makes some object be reused
 		// multiple times in different tests.
 		reset(clinicService);
+	}
+
+	@Test
+	void testProcessCreationFormIsValide() throws Exception {
+		mockMvc.perform(post("/owners/new") //
+				.param("firstName", "Jimmy") //
+				.param("lastName", "Buffet") //
+				.param("address", "123 Duval St") //
+				.param("city", "Key West") //
+				.param("telephone", "123456789")) //
+				.andExpect(status().is3xxRedirection());
 	}
 
 	@Test
