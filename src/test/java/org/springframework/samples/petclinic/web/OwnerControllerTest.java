@@ -55,7 +55,7 @@ class OwnerControllerTest {
 	}
 
 	@Test
-	void testProcessCreationFormIsValide() throws Exception {
+	void testProcessCreationFormIsValid() throws Exception {
 		mockMvc.perform(post("/owners/new") //
 				.param("firstName", "Jimmy") //
 				.param("lastName", "Buffet") //
@@ -63,6 +63,19 @@ class OwnerControllerTest {
 				.param("city", "Key West") //
 				.param("telephone", "123456789")) //
 				.andExpect(status().is3xxRedirection());
+	}
+
+	@Test
+	void testProcessCreationFormNotValid() throws Exception {
+		mockMvc.perform(post("/owners/new") //
+				.param("firstName", "Jimmy") //
+				.param("lastName", "Buffet") //
+				.param("city", "Key West")) //
+				.andExpect(status().isOk()) //
+				.andExpect(model().attributeHasErrors("owner")) //
+				.andExpect(model().attributeHasFieldErrors("owner", "address")) //
+				.andExpect(model().attributeHasFieldErrors("owner", "telephone")) //
+				.andExpect(view().name("owners/createOrUpdateOwnerForm"));
 	}
 
 	@Test
