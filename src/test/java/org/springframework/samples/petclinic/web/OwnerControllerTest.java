@@ -75,7 +75,7 @@ class OwnerControllerTest {
 				.andExpect(model().attributeHasErrors("owner")) //
 				.andExpect(model().attributeHasFieldErrors("owner", "address")) //
 				.andExpect(model().attributeHasFieldErrors("owner", "telephone")) //
-				.andExpect(view().name("owners/createOrUpdateOwnerForm"));
+				.andExpect(view().name(OwnerController.VIEWS_OWNER_CREATE_OR_UPDATE_FORM));
 	}
 
 	@Test
@@ -89,6 +89,28 @@ class OwnerControllerTest {
 		then(clinicService).should().findOwnerByLastName(stringArgumentCaptor.capture());
 
 		assertThat(stringArgumentCaptor.getValue()).isEqualToIgnoringCase("");
+	}
+	
+	@Test
+	void testProcessUpdateOwnerFormIsValid() throws Exception {
+		mockMvc.perform(post("/owners/{ownerId}/edit", 1) //
+				.param("firstName", "Jimmy") //
+				.param("lastName", "Buffet") //
+				.param("address", "123 Duval St") //
+				.param("city", "Key West") //
+				.param("telephone", "123456789")) //
+				.andExpect(status().is3xxRedirection()) //
+				.andExpect(view().name("redirect:/owners/{ownerId}"));
+	}
+
+	@Test
+	void testProcessUpdateOwnerFormIsNotValid() throws Exception {
+		mockMvc.perform(post("/owners/{ownerId}/edit", 1) //
+				.param("firstName", "Jimmy") //
+				.param("lastName", "Buffet") //
+				.param("address", "123 Duval St")) //
+				.andExpect(status().isOk()) //
+				.andExpect(view().name(OwnerController.VIEWS_OWNER_CREATE_OR_UPDATE_FORM));
 	}
 
 	@Test
